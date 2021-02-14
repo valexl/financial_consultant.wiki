@@ -16,3 +16,5 @@ This page includes explanation of investments subdomain.
 
 ## UML
 
+![](https://github.com/valexl/financial_consultant/blob/master/docs/Structrual%20Pattern%20to%20define%20Investment%20Portfolio%20-%20UML.jpg)
+
