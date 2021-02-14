@@ -1,5 +1,7 @@
 # Home
 
+Events storming design - https://miro.com/app/board/o9J_krwFIEk=/
+
 ## Domain explanation
 
 1. Settings Domain
