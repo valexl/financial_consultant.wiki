@@ -2,6 +2,43 @@
 
 This page includes explanation of investments subdomain. 
 
+## Taks
+
+1. Show current balance of all your investments
+2. Support several types of assets
+3. Withdraw cash
+4. Open new investment
+5. Close investment (money from this type of asset should go to cash)
+6. Regular costs for some type of investments (mortgage)
+7. Regular net cash from some type of investments (like monthly payments for renting your apartment)
+
+### Show current balance of all your investments
+
+It should be possible to show current balance of all your assets. 
+
+### Support several types of assets
+
+For now we need to support this type of assets:
+- Cash
+- BSA (This is BookingSync shares)
+- Stocks market
+- Apartments
+
+###  Withdraw cash
+
+Cash contains all money that you can use for investments. Cash has parent/child hierarchy and **you can withdraw only descendants of the 3rd generation** (income of income of income). Cash may also have blocked money (taxes that you'll have to pay).
+
+### Open new investment
+
+You can open new investment by buying some asset via net cash you currently have. You can't use any other assets for opening investment.
+
+### Close investment
+
+When you close an investment it has current price (amount of money you can take from this investment) and all this money will go to cash. Also you may pay some taxes for additional income. Depends on the type of investment - it also may have 
+
+### Regular costs for some type of investments (mortgage)
+
+### Regular net cash from some type of investments
 
 ## Use cases
 
