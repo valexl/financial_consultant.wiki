@@ -7,9 +7,10 @@ This page includes explanation of investments subdomain.
 1. Show current balance of all your assets
 2. Withdraw cash
 3. Open new investment
-4. Close investment (money from this type of asset should go to cash)
-5. Regular costs for some type of investments (mortgage)
-6. Regular net cash from some type of investments (like monthly payments for renting your apartment)
+4. Regular costs for some type of investments
+5. Regular earnings from some type of investments
+6. Net income of investment
+7. Close an investment
 
 ### Show current balance of all your investments
 
@@ -43,13 +44,23 @@ And here is object diagram to show how object will be represented by using this 
 
 You can open new investment by buying some asset via net cash you currently have (all type of cash except of taxes). You can't use any other assets for opening investment.
 
+### Regular costs for some type of investments
+
+Some type of investments may require some regular costs (if you use mortgage for buying apartment for example or some other types of leverages). It means that total cost for this investment will be dynamically changed and you need to count it when you close investment. 
+
+### Regular earnings from some type of investments
+
+Some of your investments can give you monthly income. The difference between this income and monthly costs will give you net income. 
+
+### Net income of investment
+
+The difference between costs and earnings will give you net income
+
 ### Close investment
 
 When you close an investment it has current price (amount of money you can take from this investment) and all this money will go to cash. Also you may pay some taxes for additional income. Depends on the type of investment - it also may have some regular costs and income (mortgage and rent payments)
 
-### Regular costs for some type of investments (mortgage)
 
-### Regular net cash from some type of investments
 
 ## Use cases
 
