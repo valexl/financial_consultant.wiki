@@ -4,13 +4,13 @@ This page includes explanation of investments subdomain.
 
 ## Taks
 
-1. Show current balance of all your assets
-2. Withdraw cash
-3. Open new investment
-4. Regular costs for some type of investments
-5. Regular earnings from some type of investments
-6. Net income of investment
-7. Close an investment
+1. [Show current balance of all your assets](#show-current-balance-of-all-your-investments)
+2. [Withdraw cash](#withdraw-cash)
+3. [Open new investment](#open-new-investment)
+4. [Regular costs for some type of investments](#regular-costs-for-some-type-of-investments)
+5. [Regular earnings from some type of investments](#regular-earnings-from-some-type-of-investments)
+6. [Net income of investment](#net-income-of-investment)
+7. [Close an investment](#close-an-investment)
 
 ### Show current balance of all your investments
 
@@ -56,7 +56,7 @@ Some of your investments can give you monthly income. The difference between thi
 
 The difference between costs and earnings will give you net income
 
-### Close investment
+### Close an investment
 
 When you close an investment it has current price (amount of money you can take from this investment) and all this money will go to cash. Also you may pay some taxes for additional income. Depends on the type of investment - it also may have some regular costs and income (mortgage and rent payments)
 
