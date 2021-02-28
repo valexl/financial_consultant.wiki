@@ -21,6 +21,10 @@ It should be possible to show current balance of all your assets. There are seve
 
 All of this assets have value, that's an equivalent of money.
 
+Here is UML for this part:
+
+![](https://raw.githubusercontent.com/valexl/financial_consultant/master/docs/1.%20assets%20structure.jpg)
+
 ###  Withdraw cash
 
 Cash contains all money that you can use for investments. Cash has parent/child hierarchy and **you can withdraw only descendants of the 3rd generation** (income of income of income). 
