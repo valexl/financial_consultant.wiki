@@ -23,7 +23,7 @@ All of this assets have value, that's an equivalent of money.
 
 Here is UML for this part:
 
-![](https://raw.githubusercontent.com/valexl/financial_consultant/master/docs/1.%20assets%20structure.jpg)
+![](https://raw.githubusercontent.com/valexl/financial_consultant/master/docs/1.%20UML%20assets%20structure.jpg)
 
 ###  Withdraw cash
 
