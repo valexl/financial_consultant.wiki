@@ -33,11 +33,11 @@ Cash may also have blocked money (taxes that you'll have to pay). They can be on
 
 Here is UML class diagram:
 
-![](https://raw.githubusercontent.com/valexl/financial_consultant/master/docs/2.%20Withdraw%20cash%20structure.jpg)
+![](https://github.com/valexl/financial_consultant/blob/master/docs/2.1%20Withdraw%20cash%20structure.jpg?raw=true)
 
 And here is object diagram to show how object will be represented by using this class diagram:
 
-![](https://github.com/valexl/financial_consultant/blob/master/docs/2.1%20Withdraw%20cash%20structure%20(object%20diagram).jpg?raw=true)
+![](https://raw.githubusercontent.com/valexl/financial_consultant/master/docs/2.2%20Withdraw%20cash%20structure%20(object%20diagram).jpg)
 
 ### Open new investment
 
