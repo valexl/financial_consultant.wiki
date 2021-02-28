@@ -4,25 +4,22 @@ This page includes explanation of investments subdomain.
 
 ## Taks
 
-1. Show current balance of all your investments
-2. Support several types of assets
-3. Withdraw cash
-4. Open new investment
-5. Close investment (money from this type of asset should go to cash)
-6. Regular costs for some type of investments (mortgage)
-7. Regular net cash from some type of investments (like monthly payments for renting your apartment)
+1. Show current balance of all your assets
+2. Withdraw cash
+3. Open new investment
+4. Close investment (money from this type of asset should go to cash)
+5. Regular costs for some type of investments (mortgage)
+6. Regular net cash from some type of investments (like monthly payments for renting your apartment)
 
 ### Show current balance of all your investments
 
-It should be possible to show current balance of all your assets. 
-
-### Support several types of assets
-
-For now we need to support this type of assets:
+It should be possible to show current balance of all your assets. There are several types of current assets:
 - Cash
 - BSA (This is BookingSync shares)
 - Stocks market
 - Apartments
+
+All of this assets have value, that's an equivalent of money.
 
 ###  Withdraw cash
 
