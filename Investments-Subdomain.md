@@ -23,13 +23,21 @@ All of this assets have value, that's an equivalent of money.
 
 Here is UML for this part:
 
-![](https://raw.githubusercontent.com/valexl/financial_consultant/master/docs/1.%20UML%20assets%20structure.jpg)
+![](https://raw.githubusercontent.com/valexl/financial_consultant/master/docs/1.%20assets%20structure.jpg)
 
 ###  Withdraw cash
 
 Cash contains all money that you can use for investments. Cash has parent/child hierarchy and **you can withdraw only descendants of the 3rd generation** (income of income of income). 
 
 Cash may also have blocked money (taxes that you'll have to pay). They can be on any level of descendants. 
+
+Here is UML class diagram:
+
+![](https://raw.githubusercontent.com/valexl/financial_consultant/master/docs/2.%20Withdraw%20cash%20structure.jpg)
+
+And here is object diagram to show how object will be represented by using this class diagram:
+
+![](https://github.com/valexl/financial_consultant/blob/master/docs/2.1%20Withdraw%20cash%20structure%20(object%20diagram).jpg?raw=true)
 
 ### Open new investment
 
