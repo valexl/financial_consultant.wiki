@@ -36,7 +36,7 @@ Here is UML class diagram:
 
 ![](https://github.com/valexl/financial_consultant/blob/master/docs/2.1%20Withdraw%20cash%20structure.jpg?raw=true)
 
-And here is object diagram to show how object will be represented by using this class diagram:
+And here is object diagram to show how objects will be represented by using this class diagram:
 
 ![](https://raw.githubusercontent.com/valexl/financial_consultant/master/docs/2.2%20Withdraw%20cash%20structure%20(object%20diagram).jpg)
 
