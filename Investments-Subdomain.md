@@ -42,7 +42,7 @@ And here is object diagram to show how objects will be represented by using this
 
 ### Open new investment
 
-You can open new investment by buying some asset via net cash you currently have (all type of cash except of taxes). You can't use any other assets for opening investment.
+You can open new investment by buying some asset via net cash you currently have (all type of cash except of taxes). You can't use any other assets for opening investment. When you open new investment you need to take sum from all available cash. Cash has tree based structure. It means that if you have 1000$ in cash where 500 is on level 1, 300 is on level 2 and 200 is on level 3 and you need to open investment costed 500$, you need to take 50% from cash in level 1 + 50% from cash in level 2 + 50% from cash in level 3 = 0.5*500 + 0.5+300 + 0.5*200.
 
 ### Regular costs for some type of investments
 
