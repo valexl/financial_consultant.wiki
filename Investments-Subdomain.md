@@ -28,7 +28,7 @@ Here is UML for this part:
 
 ###  Withdraw cash
 
-Cash contains all money that you can use for investments. Cash has parent/child hierarchy and **you can withdraw only descendants of the 3rd generation** (income of income of income). 
+Cash contains all money that you can use for investments. Cash has parent/child hierarchy and **you can withdraw only descendants of the 3rd generation** (income of income of income - 4th level on UML diagrams below). 
 
 Cash may also have blocked money (taxes that you'll have to pay). They can be on any level of descendants. 
 
