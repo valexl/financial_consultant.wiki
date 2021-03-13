@@ -2,7 +2,7 @@
 
 This page includes explanation of investments subdomain. 
 
-## Taks
+## The list of main tasks in this subdomain
 
 1. [Replenish the balance](#replenish-the-balance)
 2. [Open new investment](#open-new-investment)
@@ -10,8 +10,8 @@ This page includes explanation of investments subdomain.
 4. [Commit costs](#commit-costs)
 5. [Change investment price](#change-investment-price)
 6. [Close an investment](#close-an-investment)
-7. [Show current balance of all your assets](#show-current-balance-of-all-your-investments)
-8. [Withdraw cash](#withdraw-cash)
+7. [Withdraw cash](#withdraw-cash)
+8. [Show current balance of all your assets](#show-current-balance-of-all-your-investments)
 9. [Regular costs for some type of investments](#regular-costs-for-some-type-of-investments)
 10. [Regular earnings from some type of investments](#regular-earnings-from-some-type-of-investments)
 11. [Net income of investment](#net-income-of-investment)
@@ -113,21 +113,9 @@ Here is [the link](https://github.com/valexl/financial_consultant/blob/master/ex
 
 When you close an investment it has current price (amount of money you can take from this investment) and all this money will go to cash. Also you may pay some taxes for additional income. Depends on the type of investment - it also may have some regular costs and income (mortgage and rent payments)
 
-### Show current balance of all your investments
-
-It should be possible to show current balance of all your assets. There are several types of current assets:
-- Cash
-- BSA (This is BookingSync shares)
-- Stocks market
-- Apartments
-
-All of this assets have value, that's an equivalent of money.
-
-Here is UML for this part:
-
-![](https://raw.githubusercontent.com/valexl/financial_consultant/master/docs/1.%20assets%20structure.jpg)
-
 ###  Withdraw cash
+
+**_This task has a breaking changes requirements. It will affect previous parts and it contains information about changes in their._**
 
 Cash contains all money that you can use for investments. Cash has parent/child hierarchy and **you can withdraw only descendants of the 3rd generation** (income of income of income - 4th level on UML diagrams below). 
 
@@ -141,6 +129,20 @@ And here is object diagram to show how objects will be represented by using this
 
 ![](https://raw.githubusercontent.com/valexl/financial_consultant/master/docs/2.2%20Withdraw%20cash%20structure%20(object%20diagram).jpg)
 
+### Show current balance of all your investments
+
+It should be possible to show current balance of all your assets. There are several types of current assets:
+- Cash
+- BSA (This is BookingSync shares)
+- Stocks market
+- Apartments
+
+All of this assets have value, that's an equivalent of money.
+
+Here is UML for this part:
+
+![](https://raw.githubusercontent.com/valexl/financial_consultant/master/docs/1.%20assets%20structure.jpg)
+v
 ### Regular costs for some type of investments
 
 Some type of investments may require some regular costs (if you use mortgage for buying apartment for example or some other types of leverages). It means that total cost for this investment will be dynamically changed and you need to count it when you close investment. 
