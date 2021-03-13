@@ -103,7 +103,11 @@ Balance.open_investment(investment)
 money = Money.new(value: 2000, currency: "USD")
 investment.change_price(money)
 ```
+Here is UML for this part:
 
+![](https://github.com/valexl/financial_consultant/blob/master/docs/UML%20diagrams%20(Investments%20Domain)-6.1%20Change%20Price.jpg?raw=true)
+
+Here is [the link](https://github.com/valexl/financial_consultant/blob/master/examples/investments%20subdomain/change_price.rb) to see how it can be implemented in ruby.
 
 ### Close an investment
 
