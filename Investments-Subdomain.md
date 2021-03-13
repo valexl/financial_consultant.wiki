@@ -29,7 +29,7 @@ Here is UML for this part:
 
 ![](https://raw.githubusercontent.com/valexl/financial_consultant/master/docs/UML%20diagrams%20(Investments%20Domain)-2.1%20Replenish%20the%20balance.jpg)
 
-Here is [the link](https://github.com/valexl/financial_consultant/blob/master/examples/investments%20subdomain/replenish_the_balance.rb) for simple implementation in ruby
+Here is [the link](https://github.com/valexl/financial_consultant/blob/master/examples/investments%20subdomain/replenish_the_balance.rb) to see how it can be implemented in ruby.
 
 ### Open new investment
 
@@ -37,11 +37,11 @@ You can open new investment that has initial price. So actually when you open ne
 
 ```ruby
 money = Money.new(value: 100, currency: "EUR")
-investment = AppartmentInvestment.new(name: "Rental", initial_price: money)
+investment = ApartmentInvestment.new(name: "Rental", initial_price: money)
 Balance.open_investment(investment)
 
 money = Money.new(value: 2000, currency: "USD")
-investment = AppartmentInvestment.new(name: "GOOG", initial_price: money)
+investment = ApartmentInvestment.new(name: "GOOG", initial_price: money)
 Balance.open_investment(investment)
 
 ```
@@ -51,14 +51,45 @@ Here is UML for this part:
 ![](https://raw.githubusercontent.com/valexl/financial_consultant/master/docs/UML%20diagrams%20(Investments%20Domain)-3.1%20Open%20New%20Investment.jpg)
 
 
-Here is [the link](https://github.com/valexl/financial_consultant/blob/master/examples/investments%20subdomain/open_new_investment.rb) for simple implementation in ruby
+Here is [the link](https://github.com/valexl/financial_consultant/blob/master/examples/investments%20subdomain/open_new_investment.rb) to see how it can be implemented in ruby.
 
 ### Change investment price
 
 ### Commit earnings
 
+Some of investments may bring some additional earnings (monthly rent payment for apartment or dividends for stock for example). This type of earnings should be tracked on investment layer. 
+
+```ruby
+investment = ApartmentInvestment.new(name: "Rental", initial_price: money)
+Balance.open_investment(investment)
+
+money = Money.new(value: 2000, currency: "USD")
+investment.commit_earnings(money)
+```
+
+Here is UML for this part:
+
+![](https://raw.githubusercontent.com/valexl/financial_consultant/master/docs/UML%20diagrams%20(Investments%20Domain)-4.1%20Commit%20Earnings.jpg)
+
+Here is [the link](https://github.com/valexl/financial_consultant/blob/master/examples/investments%20subdomain/commit_earnings.rb) to see how it can be implemented in ruby.
+
 ### Commit costs
 
+Some type of investment may bring your costs. A good example can be mortgage. We need to provide a way how to track such costs.
+
+```ruby
+investment = ApartmentInvestment.new(name: "Rental", initial_price: money)
+Balance.open_investment(investment)
+
+money = Money.new(value: 2000, currency: "USD")
+investment.commit_costs(money)
+```
+
+Here is UML for this part:
+
+![](https://raw.githubusercontent.com/valexl/financial_consultant/master/docs/UML%20diagrams%20(Investments%20Domain)-5.1%20Commit%20Costs.jpg)
+
+Here is [the link](https://github.com/valexl/financial_consultant/blob/master/examples/investments%20subdomain/commit_costs.rb) to see how it can be implemented in ruby.
 ### Close an investment
 
 When you close an investment it has current price (amount of money you can take from this investment) and all this money will go to cash. Also you may pay some taxes for additional income. Depends on the type of investment - it also may have some regular costs and income (mortgage and rent payments)
