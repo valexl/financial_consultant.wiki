@@ -10,7 +10,7 @@ This page includes explanation of investments subdomain.
 4. [Commit costs](#commit-costs)
 5. [Change investment price](#change-investment-price)
 6. [Close an investment](#close-an-investment)
-7. [Withdraw cash](#withdraw-cash)
+7. **[Withdraw cash](#withdraw-cash)**
 8. [Show current balance of all your assets](#show-current-balance-of-all-your-investments)
 9. [Regular costs for some type of investments](#regular-costs-for-some-type-of-investments)
 10. [Regular earnings from some type of investments](#regular-earnings-from-some-type-of-investments)
