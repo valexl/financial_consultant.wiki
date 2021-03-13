@@ -6,12 +6,12 @@ This page includes explanation of investments subdomain.
 
 1. [Replenish the balance](#replenish-the-balance)
 2. [Open new investment](#open-new-investment)
-3. [Show current balance of all your assets](#show-current-balance-of-all-your-investments)
-4. [Withdraw cash](#withdraw-cash)
-5. [Regular costs for some type of investments](#regular-costs-for-some-type-of-investments)
-6. [Regular earnings from some type of investments](#regular-earnings-from-some-type-of-investments)
-7. [Net income of investment](#net-income-of-investment)
-8. [Close an investment](#close-an-investment)
+3. [Close an investment](#close-an-investment)
+4. [Show current balance of all your assets](#show-current-balance-of-all-your-investments)
+5. [Withdraw cash](#withdraw-cash)
+6. [Regular costs for some type of investments](#regular-costs-for-some-type-of-investments)
+7. [Regular earnings from some type of investments](#regular-earnings-from-some-type-of-investments)
+8. [Net income of investment](#net-income-of-investment)
 
 ### Replenish the balance
 
@@ -49,6 +49,11 @@ Here is UML for this part:
 
 
 Here is [the link](https://github.com/valexl/financial_consultant/blob/master/examples/investments%20subdomain/open_new_investment.rb) for simple implementation in ruby
+
+### Close an investment
+
+When you close an investment it has current price (amount of money you can take from this investment) and all this money will go to cash. Also you may pay some taxes for additional income. Depends on the type of investment - it also may have some regular costs and income (mortgage and rent payments)
+
 
 ### Show current balance of all your investments
 
@@ -89,11 +94,6 @@ Some of your investments can give you monthly income. The difference between thi
 ### Net income of investment
 
 The difference between costs and earnings will give you net income
-
-### Close an investment
-
-When you close an investment it has current price (amount of money you can take from this investment) and all this money will go to cash. Also you may pay some taxes for additional income. Depends on the type of investment - it also may have some regular costs and income (mortgage and rent payments)
-
 
 
 ## Use cases
