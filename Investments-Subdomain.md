@@ -4,13 +4,28 @@ This page includes explanation of investments subdomain.
 
 ## Taks
 
-1. [Show current balance of all your assets](#show-current-balance-of-all-your-investments)
-2. [Withdraw cash](#withdraw-cash)
-3. [Open new investment](#open-new-investment)
-4. [Regular costs for some type of investments](#regular-costs-for-some-type-of-investments)
-5. [Regular earnings from some type of investments](#regular-earnings-from-some-type-of-investments)
-6. [Net income of investment](#net-income-of-investment)
-7. [Close an investment](#close-an-investment)
+1. [Replenish the balance](#replenish-the-balance)
+2. [Show current balance of all your assets](#show-current-balance-of-all-your-investments)
+3. [Withdraw cash](#withdraw-cash)
+4. [Open new investment](#open-new-investment)
+5. [Regular costs for some type of investments](#regular-costs-for-some-type-of-investments)
+6. [Regular earnings from some type of investments](#regular-earnings-from-some-type-of-investments)
+7. [Net income of investment](#net-income-of-investment)
+8. [Close an investment](#close-an-investment)
+
+### Replenish the balance
+
+Time to time we need to replenish the balance of your investments. So expected interface for that might be look like this:
+
+```ruby
+money = Money.new(value: 100, currency: "EUR")
+Balance.replenish(money)
+```
+
+Here is UML for this part:
+
+![](https://raw.githubusercontent.com/valexl/financial_consultant/master/docs/UML%20diagrams%20(Investments%20Domain)-2.1%20Replenish%20the%20balance.jpg)
+
 
 ### Show current balance of all your investments
 
