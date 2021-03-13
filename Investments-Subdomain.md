@@ -6,9 +6,9 @@ This page includes explanation of investments subdomain.
 
 1. [Replenish the balance](#replenish-the-balance)
 2. [Open new investment](#open-new-investment)
-3. [Change investment price](#change-investment-price)
-4. [Commit earnings](#commit-earnings)
-5. [Commit costs](#commit-costs)
+3. [Commit earnings](#commit-earnings)
+4. [Commit costs](#commit-costs)
+5. [Change investment price](#change-investment-price)
 6. [Close an investment](#close-an-investment)
 7. [Show current balance of all your assets](#show-current-balance-of-all-your-investments)
 8. [Withdraw cash](#withdraw-cash)
@@ -53,13 +53,12 @@ Here is UML for this part:
 
 Here is [the link](https://github.com/valexl/financial_consultant/blob/master/examples/investments%20subdomain/open_new_investment.rb) to see how it can be implemented in ruby.
 
-### Change investment price
-
 ### Commit earnings
 
 Some of investments may bring some additional earnings (monthly rent payment for apartment or dividends for stock for example). This type of earnings should be tracked on investment layer. 
 
 ```ruby
+Money.new(value: 20000, currency: "USD")
 investment = ApartmentInvestment.new(name: "Rental", initial_price: money)
 Balance.open_investment(investment)
 
@@ -78,6 +77,7 @@ Here is [the link](https://github.com/valexl/financial_consultant/blob/master/ex
 Some type of investment may bring your costs. A good example can be mortgage. We need to provide a way how to track such costs.
 
 ```ruby
+Money.new(value: 4000, currency: "USD")
 investment = ApartmentInvestment.new(name: "Rental", initial_price: money)
 Balance.open_investment(investment)
 
@@ -90,10 +90,24 @@ Here is UML for this part:
 ![](https://raw.githubusercontent.com/valexl/financial_consultant/master/docs/UML%20diagrams%20(Investments%20Domain)-5.1%20Commit%20Costs.jpg)
 
 Here is [the link](https://github.com/valexl/financial_consultant/blob/master/examples/investments%20subdomain/commit_costs.rb) to see how it can be implemented in ruby.
+
+### Change investment price
+
+In additional earnings and costs Investment also has dynamical price. It means that initial price that you purchased at the beginning can be changed in both direction (up and down). 
+
+```ruby
+money = Money.new(value: 2000, currency: "USD")
+investment = StockInvestment.new(name: "GOOG", initial_price: money)
+Balance.open_investment(investment)
+
+money = Money.new(value: 2000, currency: "USD")
+investment.change_price(money)
+```
+
+
 ### Close an investment
 
 When you close an investment it has current price (amount of money you can take from this investment) and all this money will go to cash. Also you may pay some taxes for additional income. Depends on the type of investment - it also may have some regular costs and income (mortgage and rent payments)
-
 
 ### Show current balance of all your investments
 
