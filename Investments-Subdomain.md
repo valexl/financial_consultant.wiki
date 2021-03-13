@@ -6,12 +6,15 @@ This page includes explanation of investments subdomain.
 
 1. [Replenish the balance](#replenish-the-balance)
 2. [Open new investment](#open-new-investment)
-3. [Close an investment](#close-an-investment)
-4. [Show current balance of all your assets](#show-current-balance-of-all-your-investments)
-5. [Withdraw cash](#withdraw-cash)
-6. [Regular costs for some type of investments](#regular-costs-for-some-type-of-investments)
-7. [Regular earnings from some type of investments](#regular-earnings-from-some-type-of-investments)
-8. [Net income of investment](#net-income-of-investment)
+3. [Change investment price](#change-investment-price)
+4. [Commit earnings](#commit-earnings)
+5. [Commit costs](#commit-costs)
+6. [Close an investment](#close-an-investment)
+7. [Show current balance of all your assets](#show-current-balance-of-all-your-investments)
+8. [Withdraw cash](#withdraw-cash)
+9. [Regular costs for some type of investments](#regular-costs-for-some-type-of-investments)
+10. [Regular earnings from some type of investments](#regular-earnings-from-some-type-of-investments)
+11. [Net income of investment](#net-income-of-investment)
 
 ### Replenish the balance
 
@@ -30,7 +33,7 @@ Here is [the link](https://github.com/valexl/financial_consultant/blob/master/ex
 
 ### Open new investment
 
-You can open new investment that has initial price. So actually when you open new investment you exchange your free cash for this investment. You have to use only cash for opening new investment. So interface for that might be looked like this:
+You can open new investment that has initial price. So actually when you open new investment you exchange your free cash for this investment. You have to use only cash for opening new investment. There might be a lot of different type of investments (like apartment, physical gold, stock and etc). So interface for that might be looked like this:
 
 ```ruby
 money = Money.new(value: 100, currency: "EUR")
@@ -49,6 +52,12 @@ Here is UML for this part:
 
 
 Here is [the link](https://github.com/valexl/financial_consultant/blob/master/examples/investments%20subdomain/open_new_investment.rb) for simple implementation in ruby
+
+### Change investment price
+
+### Commit earnings
+
+### Commit costs
 
 ### Close an investment
 
