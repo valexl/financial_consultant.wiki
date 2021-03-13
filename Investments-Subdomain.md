@@ -5,9 +5,9 @@ This page includes explanation of investments subdomain.
 ## Taks
 
 1. [Replenish the balance](#replenish-the-balance)
-2. [Show current balance of all your assets](#show-current-balance-of-all-your-investments)
-3. [Withdraw cash](#withdraw-cash)
-4. [Open new investment](#open-new-investment)
+2. [Open new investment](#open-new-investment)
+3. [Show current balance of all your assets](#show-current-balance-of-all-your-investments)
+4. [Withdraw cash](#withdraw-cash)
 5. [Regular costs for some type of investments](#regular-costs-for-some-type-of-investments)
 6. [Regular earnings from some type of investments](#regular-earnings-from-some-type-of-investments)
 7. [Net income of investment](#net-income-of-investment)
@@ -26,6 +26,29 @@ Here is UML for this part:
 
 ![](https://raw.githubusercontent.com/valexl/financial_consultant/master/docs/UML%20diagrams%20(Investments%20Domain)-2.1%20Replenish%20the%20balance.jpg)
 
+Here is [the link](https://github.com/valexl/financial_consultant/blob/master/examples/investments%20subdomain/replenish_the_balance.rb) for simple implementation in ruby
+
+### Open new investment
+
+You can open new investment that has initial price. So actually when you open new investment you exchange your free cash for this investment. You have to use only cash for opening new investment. So interface for that might be looked like this:
+
+```ruby
+money = Money.new(value: 100, currency: "EUR")
+investment = AppartmentInvestment.new(name: "Rental", initial_price: money)
+Balance.open_investment(investment)
+
+money = Money.new(value: 2000, currency: "USD")
+investment = AppartmentInvestment.new(name: "GOOG", initial_price: money)
+Balance.open_investment(investment)
+
+```
+
+Here is UML for this part:
+
+![](https://raw.githubusercontent.com/valexl/financial_consultant/master/docs/UML%20diagrams%20(Investments%20Domain)-3.1%20Open%20New%20Investment.jpg)
+
+
+Here is [the link](https://github.com/valexl/financial_consultant/blob/master/examples/investments%20subdomain/open_new_investment.rb) for simple implementation in ruby
 
 ### Show current balance of all your investments
 
@@ -54,10 +77,6 @@ Here is UML class diagram:
 And here is object diagram to show how objects will be represented by using this class diagram:
 
 ![](https://raw.githubusercontent.com/valexl/financial_consultant/master/docs/2.2%20Withdraw%20cash%20structure%20(object%20diagram).jpg)
-
-### Open new investment
-
-You can open new investment by buying some asset via net cash you currently have (all type of cash except of taxes). You can't use any other assets for opening investment. When you open new investment you need to take sum from all available cash. Cash has tree based structure. It means that if you have 1000$ in cash where 500 is on level 1, 300 is on level 2 and 200 is on level 3 and you need to open investment costed 500$, you need to take 50% from cash in level 1 + 50% from cash in level 2 + 50% from cash in level 3 = 0.5*500 + 0.5+300 + 0.5*200.
 
 ### Regular costs for some type of investments
 
