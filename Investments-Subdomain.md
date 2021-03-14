@@ -111,11 +111,11 @@ Here is [the link](https://github.com/valexl/financial_consultant/blob/master/ex
 
 ### Close an investment
 
-When you close an investment it has current price (amount of money you can take from this investment) and all this money will go to cash. Also you may pay some taxes for additional income. Depends on the type of investment - it also may have some regular costs and income (mortgage and rent payments)
+Closing your investment is kinda of process of selling it. So you have to specify price. But this investment also contains information about previous earnings and costs.
 
 ###  Withdraw cash
 
-**_This task has a breaking changes requirements. It will affect previous parts and it contains information about changes in their._**
+**_This task has a breaking changes requirements. It will affect previous parts and it contains information about changes in other parts as well._**
 
 Cash contains all money that you can use for investments. Cash has parent/child hierarchy and **you can withdraw only descendants of the 3rd generation** (income of income of income - 4th level on UML diagrams below). 
 
