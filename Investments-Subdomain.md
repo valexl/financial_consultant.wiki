@@ -6,7 +6,7 @@ This page includes explanation of investments subdomain.
 
 1. [Replenish the balance](#replenish-the-balance)
 2. [Open new investment](#open-new-investment)
-3. [Commit earnings](#commit-earnings)
+3. [Receive earnings](#receive-earnings)
 4. [Commit costs](#commit-costs)
 5. [Change investment price](#change-investment-price)
 6. [Close an investment](#close-an-investment)
@@ -56,17 +56,26 @@ Here is UML for this part:
 
 Here is [the link](https://github.com/valexl/financial_consultant/blob/master/examples/investments%20subdomain/open_new_investment.rb) to see how it can be implemented in ruby.
 
-### Commit earnings
+### Receive earnings
 
 Some of investments may bring some additional earnings (monthly rent payment for apartment or dividends for stock for example). This type of earnings should be tracked on investment layer. 
 
 ```ruby
-Money.new(value: 20000, currency: "USD")
-investment = ApartmentInvestment.new(name: "Rental", initial_price: money)
-Balance.open_investment(investment)
+balance = Balance.init(cash: Cash.new)
+money = Money.new(value: 10000)
+balance.replenish(money)
 
-money = Money.new(value: 2000, currency: "USD")
-investment.commit_earnings(money)
+money = Price.new(value: 9000, currency: "USD")
+apartment_investment = ApartmentInvestment.new(name: "Rental", initial_price: money, balance: balance)
+apartment_investment.open
+
+money = Price.new(value: 100, currency: "USD")
+stock_investment = StockInvestment.new(name: "GOOG", initial_price: money, balance: balance)
+stock_investment.open
+
+earnings = Earnings.new(value: 2000)
+apartment_investment.receive_earnings(earnings)
+
 ```
 
 Here is UML for this part:
