@@ -89,12 +89,16 @@ Here is [the link](https://github.com/valexl/financial_consultant/blob/master/ex
 Some type of investment may bring your costs. A good example can be mortgage. We need to provide a way how to track such costs.
 
 ```ruby
-Money.new(value: 4000, currency: "USD")
-investment = ApartmentInvestment.new(name: "Rental", initial_price: money)
-Balance.open_investment(investment)
+balance = Balance.init(cash: Cash.new)
+money = Money.new(value: 10000)
+balance.replenish(money)
 
-money = Money.new(value: 2000, currency: "USD")
-investment.commit_costs(money)
+money = Price.new(value: 9000, currency: "USD")
+apartment_investment = ApartmentInvestment.new(name: "Rental", initial_price: money, balance: balance)
+apartment_investment.open
+
+costs = Costs.new(value: 200)
+apartment_investment.reimburse_costs(costs)
 ```
 
 Here is UML for this part:
