@@ -159,13 +159,6 @@ Here is UML for this part:
 
 ![](https://raw.githubusercontent.com/valexl/financial_consultant/master/docs/1.%20assets%20structure.jpg)
 v
-### Regular costs for some type of investments
-
-Some type of investments may require some regular costs (if you use mortgage for buying apartment for example or some other types of leverages). It means that total cost for this investment will be dynamically changed and you need to count it when you close investment. 
-
-### Regular earnings from some type of investments
-
-Some of your investments can give you monthly income. The difference between this income and monthly costs will give you net income. 
 
 ### Net income of investment
 
