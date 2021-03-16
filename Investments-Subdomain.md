@@ -36,14 +36,19 @@ Here is [the link](https://github.com/valexl/financial_consultant/blob/master/ex
 You can open new investment that has initial price. So actually when you open new investment you exchange your free cash for this investment. You have to use only cash for opening new investment. There might be a lot of different type of investments (like apartment, physical gold, stock and etc). So interface for that might be looked like this:
 
 ```ruby
-money = Money.new(value: 100, currency: "EUR")
-investment = ApartmentInvestment.new(name: "Rental", initial_price: money)
-Balance.open_investment(investment)
+balance = Balance.init(cash: Cash.new)
+money = Money.new(value: 10000)
+balance.replenish(money)
 
-money = Money.new(value: 2000, currency: "USD")
-investment = ApartmentInvestment.new(name: "GOOG", initial_price: money)
-Balance.open_investment(investment)
 
+money = Price.new(value: 9000, currency: "USD")
+apartment_investment = ApartmentInvestment.new(name: "Rental", initial_price: money, balance: balance)
+apartment_investment.open
+
+
+money = Price.new(value: 100, currency: "USD")
+stock_investment = StockInvestment.new(name: "GOOG", initial_price: money, balance: balance)
+stock_investment.open
 ```
 
 Here is UML for this part:
