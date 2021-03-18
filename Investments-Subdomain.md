@@ -127,7 +127,27 @@ Here is [the link](https://github.com/valexl/financial_consultant/blob/master/ex
 
 ### Close an investment
 
-Closing your investment is kinda of process of selling it. So you have to specify price. But this investment also contains information about previous earnings and costs.
+Closing your investment is kinda of process of selling it. So you have to specify price. And then operation of closing will convert current investment into cash. 
+
+```ruby
+balance = Balance.init(cash: Cash.new)
+money = Money.new(value: 10000)
+balance.replenish(money)
+
+money = Price.new(value: 9000, currency: "USD")
+apartment_investment = ApartmentInvestment.new(name: "Rental", initial_price: money, balance: balance)
+apartment_investment.open
+
+price = Price.new(value: 9500)
+apartment_investment.change_price(price)
+
+apartment_investment.close
+```
+
+Here is UML for this part:
+![](https://raw.githubusercontent.com/valexl/financial_consultant/master/docs/UML%20diagrams%20(Investments%20Domain)-7.1%20Close%20Investment.jpg)
+
+Here is [the link](https://github.com/valexl/financial_consultant/blob/master/examples/investments%20subdomain/close_investment.rb) to see how it can be implemented in ruby.
 
 ###  Withdraw cash
 
