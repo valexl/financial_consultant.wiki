@@ -10,11 +10,9 @@ This page includes explanation of investments subdomain.
 4. [Commit costs](#commit-costs)
 5. [Change investment price](#change-investment-price)
 6. [Close an investment](#close-an-investment)
-7. **[Withdraw cash](#withdraw-cash)**
-8. [Show current balance of all your assets](#show-current-balance-of-all-your-investments)
-9. [Regular costs for some type of investments](#regular-costs-for-some-type-of-investments)
-10. [Regular earnings from some type of investments](#regular-earnings-from-some-type-of-investments)
-11. [Net income of investment](#net-income-of-investment)
+7. [Support multi currency](#support-multi-currency) 
+8. **[Withdraw cash](#withdraw-cash)**
+9. [Show current balance of all your assets](#show-current-balance-of-all-your-investments)
 
 ### Replenish the balance
 
@@ -149,6 +147,35 @@ Here is UML for this part:
 
 Here is [the link](https://github.com/valexl/financial_consultant/blob/master/examples/investments%20subdomain/close_investment.rb) to see how it can be implemented in ruby.
 
+### Support multi currency
+
+All type of your assets can be in different currencies. For now let's assume that we support only RUB, USD and EUR. Here is an example of how to work with that:
+
+```ruby
+money_builder = MoneyBuilder.instance
+cash = Cash.new(
+  default_currency: Currency::RUB, 
+  rub_money: money_builder.build_rub(value: 0), 
+  usd_money: money_builder.build_usd(value: 0), 
+  eur_money: money_builder.build_eur(value: 0), 
+)
+balance = Balance.init(cash: cash)
+
+money = money_builder.build_usd(value: 1000)
+balance.replenish(money)
+money = money_builder.build_rub(value: 100000)
+balance.replenish(money)
+money = money_builder.build_eur(value: 800)
+balance.replenish(money)
+
+```
+
+Here is UML for this part:
+![](https://raw.githubusercontent.com/valexl/financial_consultant/master/docs/UML%20diagrams%20(Investments%20Domain)-8.1%20Multi%20currency%20cash.jpg)
+
+Here is [the link](https://github.com/valexl/financial_consultant/blob/master/examples/investments%20subdomain/multicurrency_cash.rb) to see how it can be implemented in ruby.
+
+
 ###  Withdraw cash
 
 **_This task has a breaking changes requirements. It will affect previous parts and it contains information about changes in other parts as well._**
@@ -180,9 +207,6 @@ Here is UML for this part:
 ![](https://raw.githubusercontent.com/valexl/financial_consultant/master/docs/1.%20assets%20structure.jpg)
 v
 
-### Net income of investment
-
-The difference between costs and earnings will give you net income
 
 
 ## Use cases
