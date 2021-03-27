@@ -178,19 +178,35 @@ Here is [the link](https://github.com/valexl/financial_consultant/blob/master/ex
 
 ###  Withdraw cash
 
-**_This task has a breaking changes requirements. It will affect previous parts and it contains information about changes in other parts as well._**
+**This task is one of the most important part of this subdomain.**
 
-Cash contains all money that you can use for investments. Cash has parent/child hierarchy and **you can withdraw only descendants of the 3rd generation** (income of income of income - 4th level on UML diagrams below). 
+We need to know when and how much money we can withdraw for usual spendings. The main idea - allow to withdraw only income of income of income of your initial investments. It means that our money structure should be a bit different but from another side it must not change anything regarding public interface of Money object and previous operations that we already defined.
 
-Cash may also have blocked money (taxes that you'll have to pay). They can be on any level of descendants. 
+So the first step we need to do is change the structure of `Money` object. It should also contain the list of `MoneyItems` with `value` and `level` where shows the depth of income. Here is object diagram to show how money and money items objects should work together:
 
-Here is UML class diagram:
+![](https://raw.githubusercontent.com/valexl/financial_consultant/master/docs/UML%20diagrams%20(Investments%20Domain)-9.2%20Withdraw%20cash%20(objects%20diagram).jpg)
 
-![](https://github.com/valexl/financial_consultant/blob/master/docs/2.1%20Withdraw%20cash%20structure.jpg?raw=true)
+As money object becomes more complicated than it used to be - we need to apply some patterns to create money based objects (there was chosen [builder pattern](https://refactoring.guru/design-patterns/builder)). Here is ruby sample how client can build differnet money objects:
 
-And here is object diagram to show how objects will be represented by using this class diagram:
+```ruby
+money_creator = MoneyCreator.new(MoneyBuilder.new)
+money = money_creator.build_rub(value: 1000)
 
-![](https://raw.githubusercontent.com/valexl/financial_consultant/master/docs/2.2%20Withdraw%20cash%20structure%20(object%20diagram).jpg)
+another_money = money_creator.build_rub(value: 100, income_in_percent: 10, income_of_income_in_percent: 2, income_of_income_of_income_in_percent: 0.5)
+
+money.add(another_money)
+
+money_creator = MoneyCreator.new(CostsBuilder.new)
+costs = money_creator.build_rub(value: 10, income_in_percent: 10, income_of_income_in_percent: 2, income_of_income_of_income_in_percent: 0.5)
+
+money.subtract(money)
+```
+
+Here is UML class diagram describes the process of creation and current structure:
+![](https://github.com/valexl/financial_consultant/blob/master/docs/UML%20diagrams%20(Investments%20Domain)-9.1%20Withdraw%20cash%20(Structure%20+%20creation).jpg?raw=true)
+
+
+
 
 ### Show current balance of all your investments
 
