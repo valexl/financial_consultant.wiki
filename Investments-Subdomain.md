@@ -13,6 +13,7 @@ This page includes explanation of investments subdomain.
 7. [Support multi currency](#support-multi-currency) 
 8. **[Withdraw cash](#withdraw-cash)**
 9. [Show current balance of all your assets](#show-current-balance-of-all-your-investments)
+10. **[Take investment price difference](#take-investment-price-difference)**
 
 ### Replenish the balance
 
@@ -205,6 +206,32 @@ money.subtract(money)
 Here is UML class diagram describes the process of creation and current structure:
 ![](https://github.com/valexl/financial_consultant/blob/master/docs/UML%20diagrams%20(Investments%20Domain)-9.1%20Withdraw%20cash%20(Structure%20+%20creation).jpg?raw=true)
 
+Following events storming model to withdraw money we need to fetch information about withdrawable money + apply withdraw operation against this withdrawable money. The interface of that can be like that:
+
+```ruby
+money = balance.withdrawable_money_rub
+balance.withdraw(money)
+
+money = balance.withdrawable_money_usd
+balance.withdraw(money)
+
+money = balance.withdrawable_money_eur
+balance.withdraw(money)
+```
+
+Here is class diagram described this flow:
+
+![](https://raw.githubusercontent.com/valexl/financial_consultant/master/docs/UML%20diagrams%20(Investments%20Domain)-9.3%20Withdraw%20cash.jpg)
+
+
+But even if we don't change anything regarding public interface, process of commitment earnings, costs or changing investment price will require some changes as we also need to support this tree structure.
+
+
+Here is class diagram to describe process of changing investment price:
+
+Here is class diagram to describe process of committing investment earnings:
+
+Here is class diagram to describe process of committing investment costs:
 
 
 
