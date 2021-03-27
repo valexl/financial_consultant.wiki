@@ -223,6 +223,7 @@ Here is class diagram described this flow:
 
 ![](https://raw.githubusercontent.com/valexl/financial_consultant/master/docs/UML%20diagrams%20(Investments%20Domain)-9.3%20Withdraw%20cash.jpg)
 
+**PS currently client is responsible for creating Cash object, however I expect that once we start working with database there will be added repository that will responsible for creating cash and investments objects)**
 
 But even if we don't change anything regarding public interface, process of commitment earnings, costs or changing investment price will require some changes as we also need to support this tree structure.
 
