@@ -228,7 +228,7 @@ Here is class diagram described this flow:
 But even if we don't change anything regarding public interface, process of commitment earnings, costs or changing investment price will require some changes as we also need to support this tree structure.
 
 
-Here is class diagram to describe process of changing investment price:
+There is no changes regarding process of price change and the public interface + UML will be the same as we described [before](#change-investment-price)
 
 Here is class diagram to describe process of committing investment earnings:
 
