@@ -230,9 +230,7 @@ But even if we don't change anything regarding public interface, process of comm
 
 There is no changes regarding process of price change and the public interface + UML will be the same as we described [before](#change-investment-price)
 
-Here is class diagram to describe process of committing investment earnings:
-
-Here is class diagram to describe process of committing investment costs:
+But current changes affect some other important parts like open an investment, commit earnings and costs, close an investment. Better to represent all this actions in one UML diagram as they work with the same object - investment.
 
 
 
