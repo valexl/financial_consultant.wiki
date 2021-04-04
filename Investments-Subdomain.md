@@ -15,6 +15,8 @@ This page includes explanation of investments subdomain.
 9. [Show current balance of all your assets](#show-current-balance-of-all-your-investments)
 10. [Take investment price difference](#take-investment-price-difference)
 
+PS if you want to see a whole UML diagram go to section [Final result](#final-result)
+
 ### Replenish the balance
 
 Time to time we need to replenish the balance of your investments. So expected interface for that might be look like this:
@@ -311,7 +313,9 @@ Here is [the link](https://github.com/valexl/financial_consultant/blob/master/ex
 7. When income is closed - the money of this income goes to net cash. 
 
 
-## UML
+## Final result
 
-![](https://github.com/valexl/financial_consultant/blob/master/docs/Structrual%20Pattern%20to%20define%20Investment%20Portfolio%20-%20UML.jpg)
+![](https://raw.githubusercontent.com/valexl/financial_consultant/master/docs/UML%20diagrams%20(Investments%20Domain)-Main.jpg)
+
+If you want to see how it can be implemented in ruby - go to [example/main.rb](https://github.com/valexl/financial_consultant/blob/master/examples/investments%20subdomain/main.rb) file. The link to ruby file with an example how it can be implemented in ruby 
 
