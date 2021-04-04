@@ -1,6 +1,10 @@
 # Investments Subdomain
 
-This page includes explanation of investments subdomain. 
+This page includes explanation of investments subdomain. The [first section](#the-list-of-main-tasks-in-this-subdomain) contains the list of important tasks and step by step process of designing app.
+
+The [second section](#application-layers) contains information about application layers and defining which of classes are belonged to each layer. 
+
+The [third section](#final-result) contains information about the final result and links to the UML diagram, ruby file with a simple implementation by using this UML diagram. 
 
 ## The list of main tasks in this subdomain
 
