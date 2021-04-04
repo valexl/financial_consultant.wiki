@@ -4,7 +4,7 @@ This page includes explanation of investments subdomain. The [first section](#th
 
 The [second section](#application-layers) contains information about application layers and defining which of classes are belonged to each layer. 
 
-The [third section](#final-result) contains information about the final result and links to the UML diagram, ruby file with a simple implementation by using this UML diagram. 
+The [third section](#the-final-result) contains information about the final result and links to the UML diagram, ruby file with a simple implementation by using this UML diagram. 
 
 ## The list of main tasks in this subdomain
 
@@ -319,7 +319,7 @@ Here is UML for this part:
 Here is [the link](https://github.com/valexl/financial_consultant/blob/master/examples/investments%20subdomain/take_profit.rb) to see how it can be implemented in ruby.
 
 
-## Final result
+## The final result
 
 ![](https://raw.githubusercontent.com/valexl/financial_consultant/master/docs/UML%20diagrams%20(Investments%20Domain)-Main.jpg)
 
