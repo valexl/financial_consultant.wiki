@@ -225,13 +225,7 @@ Here is class diagram described this flow:
 
 **PS currently client is responsible for creating Cash object, however I expect that once we start working with database there will be added repository that will responsible for creating cash and investments objects)**
 
-But even if we don't change anything regarding public interface, process of commitment earnings, costs or changing investment price will require some changes as we also need to support this tree structure.
-
-
-There is no changes regarding process of price change and the public interface + UML will be the same as we described [before](#change-investment-price)
-
-But current changes affect some other important parts like open an investment, commit earnings and costs, close an investment. Better to represent all this actions in one UML diagram as they work with the same object - investment.
-
+As we don't change anything regarding public interface the rest parts became the same (with adding some additional methods and updating existing but without design changes)
 
 
 ### Show current balance of all your investments
