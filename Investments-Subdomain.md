@@ -227,23 +227,46 @@ Here is class diagram described this flow:
 
 As we don't change anything regarding public interface the rest parts became the same (with adding some additional methods and updating existing but without design changes)
 
+Here is [the link](https://github.com/valexl/financial_consultant/blob/master/examples/investments%20subdomain/withdraw_money.rb) to see how it can be implemented in ruby.
 
 ### Show current balance of all your investments
 
 It should be possible to show current balance of all your assets. There are several types of current assets:
 - Cash
-- BSA (This is BookingSync shares)
 - Stocks market
 - Apartments
+- Any other type of investments
 
-All of this assets have value, that's an equivalent of money.
+A ruby code of that should be like that - 
+
+```
+money_creator = MoneyCreator.new(MoneyBuilder.new)
+balance_repository = BalanceRepository.instance
+balance = balance_repository.fetch_balance(money_creator)
+
+money = money_creator.build_usd(value: 1000000)
+balance.replenish(money)
+
+money_creator.builder = PriceBuilder.new
+
+money = money_creator.build_usd(value: 9000)
+apartment_investment = ApartmentInvestment.new(name: "Rental", initial_price: money, balance: balance)
+apartment_investment.open
+
+money = money_creator.build_usd(value: 1000)
+apartment_investment = StockInvestment.new(name: "GOOG", initial_price: money, balance: balance)
+apartment_investment.open
+
+
+balance.total_equity
+```
 
 Here is UML for this part:
 
-![](https://raw.githubusercontent.com/valexl/financial_consultant/master/docs/1.%20assets%20structure.jpg)
+![](https://raw.githubusercontent.com/valexl/financial_consultant/master/docs/UML%20diagrams%20(Investments%20Domain)-10.%20Current%20balance%20of%20all%20type%20of%20assets.jpg)
 v
 
-
+Here is [the link](https://github.com/valexl/financial_consultant/blob/master/examples/investments%20subdomain/show_current_balance.rb) to see how it can be implemented in ruby.
 
 ## Use cases
 
