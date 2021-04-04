@@ -13,7 +13,7 @@ This page includes explanation of investments subdomain.
 7. [Support multi currency](#support-multi-currency) 
 8. **[Withdraw cash](#withdraw-cash)**
 9. [Show current balance of all your assets](#show-current-balance-of-all-your-investments)
-10. **[Take investment price difference](#take-investment-price-difference)**
+10. [Take investment price difference](#take-investment-price-difference)
 
 ### Replenish the balance
 
@@ -264,9 +264,41 @@ balance.total_equity
 Here is UML for this part:
 
 ![](https://raw.githubusercontent.com/valexl/financial_consultant/master/docs/UML%20diagrams%20(Investments%20Domain)-10.%20Current%20balance%20of%20all%20type%20of%20assets.jpg)
-v
 
 Here is [the link](https://github.com/valexl/financial_consultant/blob/master/examples/investments%20subdomain/show_current_balance.rb) to see how it can be implemented in ruby.
+
+### Take investment price difference
+
+In case if you want to take some profit and re-invest it to something else - you can do this while investment is opened. Here is an example of public interface for that:
+
+```ruby
+money_creator = MoneyCreator.new(MoneyBuilder.new)
+balance_repository = BalanceRepository.instance
+balance = balance_repository.fetch_balance(money_creator)
+
+money = money_creator.build_usd(value: 1000000)
+balance.replenish(money)
+
+money_creator.builder = PriceBuilder.new
+
+money = money_creator.build_usd(value: 9000)
+apartment_investment = balance.open_appartment_investment(name: "Rental", price: money)
+
+money = money_creator.build_usd(value: 1000)
+stock_investment = balance.open_stock_investment(name: "Rental", price: money)
+
+money = money_creator.build_usd(value: 1100)
+stock_investment.change_price(money)
+
+stock_investment.take_profit
+```
+
+Here is UML for this part:
+
+![](https://raw.githubusercontent.com/valexl/financial_consultant/master/docs/UML%20diagrams%20(Investments%20Domain)-11.%20Take%20profit.jpg)
+
+Here is [the link](https://github.com/valexl/financial_consultant/blob/master/examples/investments%20subdomain/take_profit.rb) to see how it can be implemented in ruby.
+
 
 ## Use cases
 
