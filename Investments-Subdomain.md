@@ -8,6 +8,19 @@ The [third section](#final-result) contains information about the final result a
 
 ## The list of main tasks in this subdomain
 
+First of all let's define the list of available user actions:
+1. You can replenish balance to increase amount of money you wanna invest
+2. When you open investment position - you have a real price of investment, amount of money you spent for this investment (costs)
+3. Net cash is decreased after each costs, but may increase price of your investment
+4. During period of live investment may bring you some money (dividends or monthly/daily payments for your apartment)
+5. When you close investment you need to count income (price - all costs + all income).
+6. We need to count income of income of income of income. So every-time when you close invest position - you have to check costs + income.
+7. When income is closed - the money of this income goes to net cash. 
+8. You can take profit from your opened investment (not possible for all types but sometimes it's possible) to re-invest it somewhere else with extra risk.
+
+So now let's try to design our domain by using this list use cases + by using OOP patterns.
+
+
 1. [Replenish the balance](#replenish-the-balance)
 2. [Open new investment](#open-new-investment)
 3. [Receive earnings](#receive-earnings)
@@ -304,17 +317,6 @@ Here is UML for this part:
 ![](https://raw.githubusercontent.com/valexl/financial_consultant/master/docs/UML%20diagrams%20(Investments%20Domain)-11.%20Take%20profit.jpg)
 
 Here is [the link](https://github.com/valexl/financial_consultant/blob/master/examples/investments%20subdomain/take_profit.rb) to see how it can be implemented in ruby.
-
-
-## Use cases
-
-1. You can replenish balance to increase amount of money you wanna invest
-2. When you open investment position - you have a real price of investment, amount of money you spent for this investment (costs)
-3. Net cash is decreased after each costs, but may increase price of your investment
-4. During period of live investment may bring you some money (dividends or monthly/daily payments for your apartment)
-5. When you close investment you need to count income (price - all costs + all income).
-6. We need to count income of income of income of income. So every-time when you close invest position - you have to check costs + income.
-7. When income is closed - the money of this income goes to net cash. 
 
 
 ## Final result
