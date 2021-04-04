@@ -318,6 +318,9 @@ Here is UML for this part:
 
 Here is [the link](https://github.com/valexl/financial_consultant/blob/master/examples/investments%20subdomain/take_profit.rb) to see how it can be implemented in ruby.
 
+## Application layers
+
+TODO
 
 ## The final result
 
