@@ -34,6 +34,10 @@ So now let's try to design our domain by using this list use cases + by using OO
 
 PS if you want to see a whole UML diagram go to section [Final result](#final-result)
 
+### BDDD scenarios 
+
+Before we start let's check cucumber scenarios that are used as acceptance tests https://github.com/valexl/financial_consultant/tree/master/bounded_contexts/investments/features. There were designed by using [Examples Mapping approach](https://miro.com/app/board/o9J_lJKLoJU=/)
+
 ### Replenish the balance
 
 Time to time we need to replenish the balance of your investments. So expected interface for that might be look like this:
