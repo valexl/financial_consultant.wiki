@@ -15,4 +15,4 @@ Events storming design - https://miro.com/app/board/o9J_krwFIEk=/
 notes: 
 1. UML diagrams should also have some explanatory models
 2. Docs should also helps to understand how big parts of model works with each other
-3. You need to define all possible scenarios and check that your design can handle it
+3. You need to define all possible scenarios and check that your design can handle it (ideally it should be as acceptance tests designed in BDD way - cucumber for example)
